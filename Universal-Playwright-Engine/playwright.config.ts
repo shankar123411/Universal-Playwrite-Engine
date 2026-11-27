@@ -14,6 +14,9 @@ export default defineConfig({
   ],
   use: {
     baseURL: process.env.BASE_URL || "http://127.0.0.1:8000",
+    launchOptions: {
+      slowMo: Number(process.env.SLOW_MO || 0),
+    },
     trace: "on-first-retry",
     screenshot: "only-on-failure",
     video: "retain-on-failure",
