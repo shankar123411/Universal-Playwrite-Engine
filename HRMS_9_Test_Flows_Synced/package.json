@@ -1,0 +1,24 @@
+{
+  "name": "hrms-all-9-playwright-flows-synced",
+  "version": "2.0.0",
+  "description": "HRMS 9 End-to-End Test Flows Suite synchronized with HR credentials & relative paths",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:01": "playwright test tests/Flows/01_employee_and_attendance_full_flow.spec.ts --headed",
+    "test:02": "playwright test tests/Flows/02_biometric_dd_mm_yyyy_format.spec.ts --headed",
+    "test:03": "playwright test tests/Flows/03_biometric_yyyy_mm_dd_format.spec.ts --headed",
+    "test:04": "playwright test tests/Flows/04_branch_biometric_dd_mm_yyyy_format.spec.ts --headed",
+    "test:05": "playwright test tests/Flows/05_branch_biometric_yyyy_mm_dd_format.spec.ts --headed",
+    "test:06": "playwright test tests/Flows/06_grace_time_in_out_ot.spec.ts --headed",
+    "test:07": "playwright test tests/Flows/07_branch_north_grace_time.spec.ts --headed",
+    "test:08": "playwright test tests/Flows/08_branch_south_grace_time.spec.ts --headed",
+    "test:09": "playwright test tests/Flows/09_audit_attendance_rules.spec.ts --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0"
+  }
+}

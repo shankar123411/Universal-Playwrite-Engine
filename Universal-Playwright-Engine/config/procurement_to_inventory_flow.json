@@ -1,0 +1,207 @@
+{
+  "flowName": "Procurement to Inventory Lifecycle Flow",
+  "description": "8-Step Procurement to Inventory: PR -> RFQ -> Quote -> PO -> GRN -> Stock -> Transaction -> Ledger",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "stepName": "Create & Approve Purchase Requisition",
+      "url": "http://127.0.0.1:8000/admin/purchase-requisitions",
+      "action": "create",
+      "fields": [
+        {
+          "name": "branch_id",
+          "type": "select",
+          "selectIndex": 1
+        },
+        {
+          "name": "department_id",
+          "type": "select",
+          "selectIndex": 1
+        },
+        {
+          "name": "requisition_number",
+          "type": "text"
+        },
+        {
+          "name": "subject",
+          "type": "text",
+          "value": "Marketing Materials & Fabric Rolls"
+        },
+        {
+          "name": "required_date",
+          "type": "date"
+        },
+        {
+          "name": "status",
+          "type": "status",
+          "statusOption": "pending"
+        },
+        {
+          "name": "remarks",
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "stepNumber": 2,
+      "stepName": "Create Request for Quotation (RFQ)",
+      "url": "http://127.0.0.1:8000/admin/rfqs",
+      "action": "create",
+      "fields": [
+        {
+          "name": "purchase_requisition_id",
+          "type": "select",
+          "selectIndex": 1
+        },
+        {
+          "name": "rfq_number",
+          "type": "text"
+        },
+        {
+          "name": "rfq_date",
+          "type": "date"
+        },
+        {
+          "name": "submission_deadline",
+          "type": "date"
+        },
+        {
+          "name": "status",
+          "type": "status",
+          "statusOption": "active"
+        }
+      ]
+    },
+    {
+      "stepNumber": 3,
+      "stepName": "Record & Accept Vendor Quotation",
+      "url": "http://127.0.0.1:8000/admin/quotations",
+      "action": "create",
+      "fields": [
+        {
+          "name": "vendor_id",
+          "type": "select",
+          "selectIndex": 1
+        },
+        {
+          "name": "rfq_id",
+          "type": "select",
+          "selectIndex": 1
+        },
+        {
+          "name": "quote_date",
+          "type": "date"
+        },
+        {
+          "name": "validity_date",
+          "type": "date"
+        },
+        {
+          "name": "total_amount",
+          "type": "number",
+          "value": "15000"
+        },
+        {
+          "name": "status",
+          "type": "status",
+          "statusOption": "approved"
+        }
+      ]
+    },
+    {
+      "stepNumber": 4,
+      "stepName": "Raise & Approve Purchase Order",
+      "url": "http://127.0.0.1:8000/admin/purchase-orders",
+      "action": "create",
+      "fields": [
+        {
+          "name": "vendor_id",
+          "type": "select",
+          "selectIndex": 1
+        },
+        {
+          "name": "branch_id",
+          "type": "select",
+          "selectIndex": 1
+        },
+        {
+          "name": "po_number",
+          "type": "text"
+        },
+        {
+          "name": "po_date",
+          "type": "date"
+        },
+        {
+          "name": "total_amount",
+          "type": "number",
+          "value": "5000"
+        },
+        {
+          "name": "status",
+          "type": "status",
+          "statusOption": "approved"
+        }
+      ]
+    },
+    {
+      "stepNumber": 5,
+      "stepName": "Inward Goods via Goods Receipt Note (GRN)",
+      "url": "http://127.0.0.1:8000/admin/grns",
+      "action": "create",
+      "fields": [
+        {
+          "name": "purchase_order_id",
+          "type": "select",
+          "selectIndex": 1
+        },
+        {
+          "name": "vendor_id",
+          "type": "select",
+          "selectIndex": 1
+        },
+        {
+          "name": "branch_id",
+          "type": "select",
+          "selectIndex": 1
+        },
+        {
+          "name": "warehouse_id",
+          "type": "select",
+          "selectIndex": 1
+        },
+        {
+          "name": "grn_number",
+          "type": "text"
+        },
+        {
+          "name": "receive_date",
+          "type": "date"
+        },
+        {
+          "name": "status",
+          "type": "status",
+          "statusOption": "completed"
+        }
+      ]
+    },
+    {
+      "stepNumber": 6,
+      "stepName": "Check & Verify Stock Balance",
+      "url": "http://127.0.0.1:8000/admin/stocks",
+      "action": "verify"
+    },
+    {
+      "stepNumber": 7,
+      "stepName": "Check & Verify Stock Transaction Entry",
+      "url": "http://127.0.0.1:8000/admin/stock-transactions",
+      "action": "verify"
+    },
+    {
+      "stepNumber": 8,
+      "stepName": "Check & Verify Stock Ledger Entry",
+      "url": "http://127.0.0.1:8000/admin/stock-ledgers",
+      "action": "verify"
+    }
+  ]
+}

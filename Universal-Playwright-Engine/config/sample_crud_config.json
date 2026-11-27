@@ -1,0 +1,28 @@
+{
+  "resourceName": "Customer Master",
+  "createUrl": "http://127.0.0.1:8000/admin/customers/create",
+  "listUrl": "http://127.0.0.1:8000/admin/customers",
+  "searchColumn": "name",
+  "fields": [
+    {
+      "name": "customer_group_id",
+      "type": "select",
+      "selectIndex": 1
+    },
+    {
+      "name": "name",
+      "type": "text",
+      "value": "Customer_Universal_9988"
+    },
+    {
+      "name": "phone",
+      "type": "tel",
+      "value": "9876543210"
+    },
+    {
+      "name": "email",
+      "type": "email",
+      "value": "cust_universal@example.com"
+    }
+  ]
+}

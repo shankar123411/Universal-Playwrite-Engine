@@ -1,0 +1,41 @@
+{
+  "flowName": "Canteen Ordering & Kitchen Fulfillment Flow",
+  "description": "Canteen Flow: Customer Order -> Kitchen Status -> Bill Receipt",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "stepName": "Create Canteen Order",
+      "url": "http://127.0.0.1:8000/admin/orders/create",
+      "action": "create",
+      "extractValueKey": "orderRefNumber",
+      "fields": [
+        {
+          "name": "customer_name",
+          "type": "text"
+        },
+        {
+          "name": "table_number",
+          "type": "number",
+          "value": "5"
+        },
+        {
+          "name": "total_amount",
+          "type": "number",
+          "value": "250"
+        },
+        {
+          "name": "status",
+          "type": "status",
+          "statusOption": "pending"
+        }
+      ]
+    },
+    {
+      "stepNumber": 2,
+      "stepName": "Verify Order in Orders List",
+      "url": "http://127.0.0.1:8000/admin/orders",
+      "action": "verify",
+      "useContextValueKey": "orderRefNumber"
+    }
+  ]
+}

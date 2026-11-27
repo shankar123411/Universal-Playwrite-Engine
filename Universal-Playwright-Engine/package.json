@@ -1,0 +1,20 @@
+{
+  "name": "universal-playwright-engine",
+  "version": "2.0.0",
+  "description": "Universal Reusable Playwright Framework for Automated CRUD & E2E Business Flows",
+  "main": "index.js",
+  "scripts": {
+    "start": "node run.js",
+    "test:demo": "playwright test tests/universal_demo_e2e.spec.ts",
+    "test:crud": "playwright test tests/universal_crud_runner.spec.ts --headed",
+    "test:flow": "playwright test tests/universal_flow_runner.spec.ts --headed",
+    "test:all": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.40.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

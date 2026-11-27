@@ -1,0 +1,28 @@
+{
+  "resourceName": "Canteen Product Item",
+  "createUrl": "http://127.0.0.1:8000/admin/products/create",
+  "listUrl": "http://127.0.0.1:8000/admin/products",
+  "searchColumn": "name",
+  "fields": [
+    {
+      "name": "name",
+      "type": "text",
+      "value": "Special Masala Dosa"
+    },
+    {
+      "name": "price",
+      "type": "number",
+      "value": "85"
+    },
+    {
+      "name": "category",
+      "type": "select",
+      "selectIndex": 1
+    },
+    {
+      "name": "status",
+      "type": "status",
+      "statusOption": "active"
+    }
+  ]
+}

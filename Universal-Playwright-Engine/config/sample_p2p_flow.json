@@ -1,0 +1,91 @@
+{
+  "flowName": "Procure-to-Pay (P2P) End-to-End Business Flow",
+  "description": "Universal P2P Flow: Vendor -> Purchase Order -> Goods Receipt Note -> Vendor Payment",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "stepName": "Create & Verify Vendor Master",
+      "url": "http://127.0.0.1:8000/admin/vendors",
+      "action": "create",
+      "extractValueKey": "createdVendorName",
+      "fields": [
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "phone",
+          "type": "tel"
+        },
+        {
+          "name": "email",
+          "type": "email"
+        }
+      ]
+    },
+    {
+      "stepNumber": 2,
+      "stepName": "Raise Purchase Order to Vendor",
+      "url": "http://127.0.0.1:8000/admin/purchase-orders",
+      "action": "create",
+      "fields": [
+        {
+          "name": "vendor_id",
+          "type": "select",
+          "selectIndex": 1
+        },
+        {
+          "name": "total_amount",
+          "type": "number",
+          "value": "10000"
+        },
+        {
+          "name": "status",
+          "type": "status",
+          "statusOption": "approved"
+        }
+      ]
+    },
+    {
+      "stepNumber": 3,
+      "stepName": "Receive Inward Goods via GRN",
+      "url": "http://127.0.0.1:8000/admin/grns",
+      "action": "create",
+      "fields": [
+        {
+          "name": "vendor_id",
+          "type": "select",
+          "selectIndex": 1
+        },
+        {
+          "name": "purchase_order_id",
+          "type": "select",
+          "selectIndex": 1
+        }
+      ]
+    },
+    {
+      "stepNumber": 4,
+      "stepName": "Make Payment to Vendor",
+      "url": "http://127.0.0.1:8000/admin/vendor-payments",
+      "action": "create",
+      "fields": [
+        {
+          "name": "vendor_id",
+          "type": "select",
+          "selectIndex": 1
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "value": "10000"
+        },
+        {
+          "name": "payment_mode_id",
+          "type": "select",
+          "selectIndex": 1
+        }
+      ]
+    }
+  ]
+}
